@@ -94,6 +94,30 @@ class MultiTurnRAGResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
+# S5 – Agent RAG  (agentic tool-use, dynamic retrieval)
+# ---------------------------------------------------------------------------
+
+class ToolCallLog(BaseModel):
+    query: str
+    chunks_found: int
+
+
+class AgentRAGRequest(BaseModel):
+    query: str = Field(..., min_length=1)
+    top_k: int = Field(default=5, ge=1, le=20)
+
+
+class AgentRAGResponse(BaseModel):
+    answer: str
+    strategy: Literal["S5-agent-rag"] = "S5-agent-rag"
+    tool_calls: list[ToolCallLog]
+    retrieved_chunks: list[RetrievedChunk]
+    model: str
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+
+
+# ---------------------------------------------------------------------------
 # Ingestion
 # ---------------------------------------------------------------------------
 

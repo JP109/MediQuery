@@ -9,7 +9,7 @@ load_dotenv()  # must run before LangChain imports so LANGCHAIN_TRACING_V2 is se
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import ingestion, single_llm, single_rag, multi_turn_llm, multi_turn_rag
+from app.routers import ingestion, single_llm, single_rag, multi_turn_llm, multi_turn_rag, agent_rag
 from app.core.vector_store import get_vector_store
 from app.config import get_settings
 from app.services import seeding
@@ -101,6 +101,7 @@ app.include_router(single_llm.router,      prefix=API_PREFIX)
 app.include_router(single_rag.router,      prefix=API_PREFIX)
 app.include_router(multi_turn_llm.router,  prefix=API_PREFIX)
 app.include_router(multi_turn_rag.router,  prefix=API_PREFIX)
+app.include_router(agent_rag.router,       prefix=API_PREFIX)
 
 
 @app.api_route("/health", methods=["GET", "HEAD"], tags=["Health"])
