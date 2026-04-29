@@ -21,6 +21,7 @@ export async function sendMessage({ strategy, query, sessionId, topK = 5 }) {
     S2: { query, top_k: topK },
     S3: { session_id: sessionId, query },
     S4: { session_id: sessionId, query, top_k: topK },
+    S5: { query, top_k: topK },
   };
 
   return postJSON(endpoint, bodyByStrategy[id]);

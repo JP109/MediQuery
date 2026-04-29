@@ -31,6 +31,14 @@ export const STRATEGIES = [
     hasMemory: true,
     hasRAG: true,
   },
+  {
+    id: 'S5',
+    label: 'S5 — Agent RAG',
+    description: 'Agentic tool-use, dynamic retrieval',
+    endpoint: '/api/v1/chat/agent-rag/',
+    hasMemory: false,
+    hasRAG: true,
+  },
 ];
 
 export const DEFAULT_STRATEGY = STRATEGIES[0];
