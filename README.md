@@ -1,6 +1,6 @@
-# CS-540 — Medical Chatbot Strategy Comparison
+# Medical Chatbot Strategy Comparison
 
-Team Pentacle · CS 540 · UIC
+Chatbot for answering medical questions.
 
 Compares four LLM strategies on medical Q&A using PubMed abstracts.
 
